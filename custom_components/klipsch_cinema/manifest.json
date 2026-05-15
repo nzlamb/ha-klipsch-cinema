@@ -1,0 +1,13 @@
+{
+  "domain": "klipsch_cinema",
+  "name": "Klipsch Cinema",
+  "version": "0.0.3",
+  "documentation": "https://github.com/nzlamb/ha-klipsch-cinema",
+  "issue_tracker": "https://github.com/nzlamb/ha-klipsch-cinema/issues",
+  "dependencies": [],
+  "codeowners": [],
+  "requirements": [],
+  "config_flow": true,
+  "iot_class": "local_polling",
+  "homeassistant": "2026.3.0"
+}
