@@ -121,6 +121,11 @@ class KlipschCinemaMediaPlayer(KlipschCinemaEntity, MediaPlayerEntity):
             return modes_rev.get(data["sound_mode"], data["sound_mode"])
         return None
 
+    @property
+    def extra_state_attributes(self) -> dict:
+        data = self.coordinator.data
+        return {"audio_codec": (data or {}).get("audio_decoder")}
+
     # Power — always available regardless of state
     async def async_turn_on(self) -> None:
         await self.coordinator.api.set_power(True)

@@ -43,6 +43,7 @@ PATH_CHANNEL_VOLUME = "cinema:/channelVolumeSet"
 PATH_BASS = "settings:/cinema/dsp/cinemaBass"
 PATH_MID = "settings:/cinema/dsp/cinemaMid"
 PATH_TREBLE = "settings:/cinema/dsp/cinemaTreble"
+PATH_AUDIO_DECODER = "cinema:/audioDecoder"
 
 INPUT_SOURCES = {
     "TV": "tv",
