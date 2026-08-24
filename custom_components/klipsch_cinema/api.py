@@ -343,6 +343,13 @@ class KlipschCinemaAPI:
 
         return self._parse_double(await self.get_data(PATH_TREBLE))
 
+    async def get_audio_decoder(self) -> str | None:
+        from .const import PATH_AUDIO_DECODER
+
+        data = await self.get_data(PATH_AUDIO_DECODER)
+        item = self._normalise(data)
+        return item.get("cinemaAudioDecoder") if item else None
+
     # ------------------------------------------------------------------
     # Control commands
     # ------------------------------------------------------------------
@@ -468,6 +475,7 @@ class KlipschCinemaAPI:
             bass,
             mid,
             treble,
+            audio_decoder,
         ) = await asyncio.gather(
             self.get_power(),
             self.get_volume(),
@@ -481,6 +489,7 @@ class KlipschCinemaAPI:
             self.get_bass(),
             self.get_mid(),
             self.get_treble(),
+            self.get_audio_decoder(),
             return_exceptions=True,
         )
 
@@ -503,6 +512,7 @@ class KlipschCinemaAPI:
             "bass": _safe(bass),
             "mid": _safe(mid),
             "treble": _safe(treble),
+            "audio_decoder": _safe(audio_decoder),
         }
 
     async def async_get_device_info(self) -> dict:
